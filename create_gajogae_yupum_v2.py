@@ -810,10 +810,67 @@ SERVICE_REVIEWS = [
 ]
 
 
+# 부산 하위 구·군 전용 후기 (구 페이지와 부산 대표 페이지에 추가)
+BUSAN_DISTRICT_REVIEWS = [
+    (
+        "중구 유품정리",
+        "부산 중구 도심 주택 유품정리를 맡겼습니다. 좁은 골목과 주차 여건까지 미리 확인해 주셔서 작업이 원활했습니다.",
+    ),
+    (
+        "서구 고독사청소",
+        "부산 서구에서 고독사청소가 급했는데, 오염 범위를 먼저 설명해주시고 소독·탈취까지 꼼꼼히 진행해 주셨습니다.",
+    ),
+    (
+        "동구 빈집정리",
+        "부산 동구 오래된 주택 빈집정리를 진행했습니다. 보관 물품과 폐기물을 구분해 주셔서 상속 준비가 수월했습니다.",
+    ),
+    (
+        "영도구 특수청소",
+        "부산 영도구 해안가 주택 특수청소를 맡겼습니다. 습기와 냄새 관리까지 신경 써 주셔서 공간이 한결 나아졌습니다.",
+    ),
+    (
+        "부산진구 아파트 정리",
+        "부산 부산진구 아파트 유품정리에서 단지 규정에 맞춰 반출해 주셔서 관리사무소 협의가 편했습니다.",
+    ),
+    (
+        "동래구 유품정리",
+        "부산 동래구 주택 유품정리를 진행했습니다. 중요한 서류와 사진을 따로 챙겨 주셔서 가족들이 안심했습니다.",
+    ),
+    (
+        "해운대구 쓰레기집청소",
+        "부산 해운대구 원룸 쓰레기집청소를 맡겼는데, 분류부터 폐기물 반출까지 하루 만에 마무리됐습니다.",
+    ),
+    (
+        "사하구 이사폐기물",
+        "부산 사하구 이사 후 남은 가구와 생활폐기물을 당일 처리해 주셔서 입주 일정에 맞출 수 있었습니다.",
+    ),
+    (
+        "금정구 단독주택 정리",
+        "부산 금정구 단독주택 유품정리에서 마당·창고까지 범위를 나눠 진행해 주셔서 부담이 줄었습니다.",
+    ),
+    (
+        "기장군 외곽 현장",
+        "부산 기장군 외곽이라 걱정했는데, 방문 일정 조율이 빨랐고 폐기물 반출 차량 진입까지 확인해 주셨습니다.",
+    ),
+]
+
+
 def service_reviews_for(region_name=None):
     if not region_name:
         return list(SERVICE_REVIEWS)
     return [(f"{region_name} {title}", body) for title, body in SERVICE_REVIEWS]
+
+
+def is_busan_district(region_name):
+    return bool(region_name) and (
+        region_name == "부산" or region_name.startswith("부산 ")
+    )
+
+
+def busan_district_reviews_for(region_name):
+    if not is_busan_district(region_name):
+        return []
+    return list(BUSAN_DISTRICT_REVIEWS)
 
 def case_section(region_name):
     imgs = image_set(region_name + "case")
@@ -951,7 +1008,7 @@ def build_reviews(region_name):
             base.append((title, rng.choice(bodies)))
         base = base[:4]
 
-    return base + service_reviews_for(region_name)
+    return base + service_reviews_for(region_name) + busan_district_reviews_for(region_name)
 
 
 def review_section(region_name=None):
