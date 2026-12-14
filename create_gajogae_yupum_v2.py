@@ -912,6 +912,54 @@ BUSAN_DISTRICT_REVIEWS = [
 ]
 
 
+# 창원 근거리이면서 전용 후기가 없던 지역 (창원·마산·진해·김해·함안)
+CHANGWON_NEARBY_REVIEWS = [
+    (
+        "창원 유품정리",
+        "창원 의창·성산 아파트 유품정리를 맡겼습니다. 엘리베이터 사용 시간과 주차 규정을 미리 확인해 주셔서 단지 안에서 작업이 원활했습니다.",
+    ),
+    (
+        "창원 고독사청소",
+        "창원에서 고독사청소가 급했는데, 냄새와 오염 범위를 먼저 설명해주시고 소독·탈취까지 차분히 마무리해 주셨습니다.",
+    ),
+    (
+        "마산 유품정리",
+        "마산 오래된 주택 유품정리를 진행했습니다. 좁은 골목과 계단 운반까지 고려해 일정을 잡아 주셔서 부담이 줄었습니다.",
+    ),
+    (
+        "마산 고독사청소",
+        "마산합포 쪽에서 고독사청소를 문의했습니다. 오염 상태를 확인한 뒤 정리와 특수청소 범위를 솔직하게 안내받아 맡길 수 있었습니다.",
+    ),
+    (
+        "진해 유품정리",
+        "진해 주택 유품정리에서 층수와 엘리베이터 여부를 먼저 보고 보관 물품과 정리 물품을 구분해 주셨습니다.",
+    ),
+    (
+        "진해 고독사청소",
+        "진해에서 고독사청소가 필요했는데, 상담부터 현장 소독까지 빠르게 일정을 맞춰 주셔서 안심이 됐습니다.",
+    ),
+    (
+        "김해 유품정리",
+        "김해 장유 아파트 유품정리를 맡겼습니다. 단지 관리 규정에 맞춰 가구 반출과 마무리까지 한 번에 진행됐습니다.",
+    ),
+    (
+        "김해 고독사청소",
+        "김해 진영 주택 고독사청소를 진행했습니다. 냄새와 오염 범위를 나눠 설명해주시고 탈취까지 꼼꼼히 해주셨습니다.",
+    ),
+    (
+        "함안 유품정리",
+        "함안 읍면 오래된 주택 유품정리를 맡겼습니다. 차량 진입이 어려운 길인데도 운반 방식을 미리 조정해 주셨습니다.",
+    ),
+    (
+        "함안 고독사청소",
+        "함안에서 급하게 고독사청소를 문의했는데, 방문 일정 조율이 빨랐고 정리·소독까지 차분히 진행해 주셨습니다.",
+    ),
+]
+
+
+CHANGWON_NEARBY_REGIONS = {"경남", "창원", "마산", "진해", "김해", "함안"}
+
+
 def service_reviews_for(region_name=None):
     if not region_name:
         return list(SERVICE_REVIEWS)
@@ -928,6 +976,12 @@ def busan_district_reviews_for(region_name):
     if not is_busan_district(region_name):
         return []
     return list(BUSAN_DISTRICT_REVIEWS)
+
+
+def changwon_nearby_reviews_for(region_name):
+    if region_name not in CHANGWON_NEARBY_REGIONS:
+        return []
+    return list(CHANGWON_NEARBY_REVIEWS)
 
 def case_section(region_name):
     imgs = image_set(region_name + "case")
@@ -1065,7 +1119,12 @@ def build_reviews(region_name):
             base.append((title, rng.choice(bodies)))
         base = base[:4]
 
-    return base + service_reviews_for(region_name) + busan_district_reviews_for(region_name)
+    return (
+        base
+        + service_reviews_for(region_name)
+        + busan_district_reviews_for(region_name)
+        + changwon_nearby_reviews_for(region_name)
+    )
 
 
 def review_section(region_name=None):
